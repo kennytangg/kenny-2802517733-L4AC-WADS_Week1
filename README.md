@@ -34,11 +34,19 @@ Product value should be represented by benefits we can deliver to our users. A n
 
 If building a new service does not have either product value or engineering value, we leave it in the monolithic app. It is totally fine if in ten years Medium still has a monolithic Node.js app that supports some surfaces. Starting with a monolithic app actually helps us model the microservices strategically.
 
-#### Not Every New Service Needs to be Built from Scratch
-In microservice architecture, each service does one thing and does it really well. Notice that it has nothing to do with how to build a service. If you migrate from a monolithic service, keep in mind that a microservice doesn’t always have to be built from scratch if you can peel it off from the monolithic app.
+#### Thorough and Consistent Observability
+Observability includes the processes, conventions, and tooling that let us understand how the system is working and triage issues when it isn’t working. Observability includes logging, performance tracking, metrics, dashboards, alerting, and is super critical for the microservice architecture to succeed.
 
-Here we take a pragmatic approach. Whether we should build a service from scratch depends on two factors: (1) how well Node.js is suited for the task and (2) how much it costs to reimplement in a different tech stack.
+When we move from one single service to a distributed system with many services, two things can happen:
 
-If Node.js is a good technical option and the existing implementation is in a good shape, we peel the code off from the monolithic app and create a microservice with it. Even with the same implementation, we will still get all the benefits of microservice architecture.
+We lose observability because it becomes harder to do or easier to be overlooked.
+Different teams reinvent the wheel and we end up with fragmented observability, which is essentially low observability because it is hard to use fragmented data to connect the dots or triage any issues.
 
-Our monolithic Node.js monolithic app was architected in a way that make it relatively easy for us to build separate services with the existing implementation. We will discuss how to properly architect a monolithic later in this post.
+#### Respect Failures Because They Will Happen
+In a distributed environment, more things can fail, and they will. Failures of mission-critical services, when not handled well, could be catastrophic. We should always think about how to test failures and gracefully handle failures.
+
+First and foremost, we should expect everything will fail at some point.
+For RPC calls, put extra effort to handle failure cases.
+Make sure we have good observability (mentioned above) to failures when they happen.
+Always test failures when bringing a new service online. It should be part of the new service check-list.
+Build auto-recovery if possible.
