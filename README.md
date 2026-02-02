@@ -41,3 +41,12 @@ When we move from one single service to a distributed system with many services,
 
 We lose observability because it becomes harder to do or easier to be overlooked.
 Different teams reinvent the wheel and we end up with fragmented observability, which is essentially low observability because it is hard to use fragmented data to connect the dots or triage any issues.
+
+#### Respect Failures Because They Will Happen
+In a distributed environment, more things can fail, and they will. Failures of mission-critical services, when not handled well, could be catastrophic. We should always think about how to test failures and gracefully handle failures.
+
+First and foremost, we should expect everything will fail at some point.
+For RPC calls, put extra effort to handle failure cases.
+Make sure we have good observability (mentioned above) to failures when they happen.
+Always test failures when bringing a new service online. It should be part of the new service check-list.
+Build auto-recovery if possible.
