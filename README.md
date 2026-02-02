@@ -30,23 +30,21 @@ Adopting the microservice architecture is not trivial. It could go awry and actu
 #### Build New Services with Clear Value
 One may think adopting a new server architecture means a long pause of product development and a massive rewrite of everything. This is the wrong approach. We should never build new services for the sake of building new services. Every time we build a new service or adopt a new technology, there must be clear product value and/or engineering value.
 
-Product value should be represented by benefits we can deliver to our users. A new service is required to make it possible to deliver the values or make it faster to deliver the values compared to building it in the monolithic Node.js app. Engineering value should make the engineering team better and faster.
+#### Decouple “Building a Service” and “Running Services”
+If building microservices is hard, running services is often even harder. It slows the engineering teams down when running services is coupled with building each service and teams have to keep reinventing the ways of doing it. We want to let each service focus on its own work and not worry about the complex matter of how to run services, including networking, communication protocols, deployment, observability, etc. The service management should be completely decoupled from each individual service’s implementation.
 
-If building a new service does not have either product value or engineering value, we leave it in the monolithic app. It is totally fine if in ten years Medium still has a monolithic Node.js app that supports some surfaces. Starting with a monolithic app actually helps us model the microservices strategically.
+#### Avoid Microservice Syndromes from Day One
+Microservice is not a panacea — it solves some problems, but creates some others, which we call “microservice syndromes”. If we don’t think about them from day one, things can get messy fast and it costs more if we take care of them later. Here are some of the common symptoms.
 
-#### Thorough and Consistent Observability
-Observability includes the processes, conventions, and tooling that let us understand how the system is working and triage issues when it isn’t working. Observability includes logging, performance tracking, metrics, dashboards, alerting, and is super critical for the microservice architecture to succeed.
+Poorly modeled microservices cause more harm than good, especially when you have more than a couple of them.
+Allow too many different choices of languages/technology, which increase the operational cost and fragment the engineering organization.
+Couple running services with building services, which dramatically increases the complexity of each service and slow the team down.
+Overlook data modeling and end up with microservices with monolithic data storage.
+Lack of observability, which makes it difficult to triage performance issues or failures.
+When facing a problem, teams tend to create a new service instead of fixing the existing one even though the latter may be a better option.
+Even though the services are loosely coupled, lack of a holistic picture of the whole system could be problematic.
 
-When we move from one single service to a distributed system with many services, two things can happen:
+### Should We Stop Building Monolithic Services?
+With recent technology innovations, it is a lot easier to adopt the microservice architecture. Does it mean that we should all stop building monolithic services?
 
-We lose observability because it becomes harder to do or easier to be overlooked.
-Different teams reinvent the wheel and we end up with fragmented observability, which is essentially low observability because it is hard to use fragmented data to connect the dots or triage any issues.
-
-#### Respect Failures Because They Will Happen
-In a distributed environment, more things can fail, and they will. Failures of mission-critical services, when not handled well, could be catastrophic. We should always think about how to test failures and gracefully handle failures.
-
-First and foremost, we should expect everything will fail at some point.
-For RPC calls, put extra effort to handle failure cases.
-Make sure we have good observability (mentioned above) to failures when they happen.
-Always test failures when bringing a new service online. It should be part of the new service check-list.
-Build auto-recovery if possible.
+No. Even though it is much better supported by new technologies, microservice architecture still involves a high level of complexity and complication. For small teams to start, a monolithic app is still often a better option. However, do spend the time to architect the monolithic app in a way that is easier to migrate to a microservice architecture later when the system and the team grow.
