@@ -25,3 +25,14 @@ Secondly, persistent data storage is not service behaviors, i.e., how to modify,
 
 #### Decouple “Building a Service” and “Running Services”
 If building microservices is hard, running services is often even harder. It slows the engineering teams down when running services is coupled with building each service and teams have to keep reinventing the ways of doing it. We want to let each service focus on its own work and not worry about the complex matter of how to run services, including networking, communication protocols, deployment, observability, etc. The service management should be completely decoupled from each individual service’s implementation.
+
+#### Avoid Microservice Syndromes from Day One
+Microservice is not a panacea — it solves some problems, but creates some others, which we call “microservice syndromes”. If we don’t think about them from day one, things can get messy fast and it costs more if we take care of them later. Here are some of the common symptoms.
+
+Poorly modeled microservices cause more harm than good, especially when you have more than a couple of them.
+Allow too many different choices of languages/technology, which increase the operational cost and fragment the engineering organization.
+Couple running services with building services, which dramatically increases the complexity of each service and slow the team down.
+Overlook data modeling and end up with microservices with monolithic data storage.
+Lack of observability, which makes it difficult to triage performance issues or failures.
+When facing a problem, teams tend to create a new service instead of fixing the existing one even though the latter may be a better option.
+Even though the services are loosely coupled, lack of a holistic picture of the whole system could be problematic.
