@@ -26,3 +26,10 @@ Adopting the microservice architecture is not trivial. It could go awry and actu
 - Not every new service needs to be built from scratch
 - Respect failures because they will happen
 - Avoid “microservice syndromes” from day one
+
+#### Build New Services with Clear Value
+One may think adopting a new server architecture means a long pause of product development and a massive rewrite of everything. This is the wrong approach. We should never build new services for the sake of building new services. Every time we build a new service or adopt a new technology, there must be clear product value and/or engineering value.
+
+Product value should be represented by benefits we can deliver to our users. A new service is required to make it possible to deliver the values or make it faster to deliver the values compared to building it in the monolithic Node.js app. Engineering value should make the engineering team better and faster.
+
+If building a new service does not have either product value or engineering value, we leave it in the monolithic app. It is totally fine if in ten years Medium still has a monolithic Node.js app that supports some surfaces. Starting with a monolithic app actually helps us model the microservices strategically.
