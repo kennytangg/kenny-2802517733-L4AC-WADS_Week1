@@ -36,3 +36,8 @@ Overlook data modeling and end up with microservices with monolithic data storag
 Lack of observability, which makes it difficult to triage performance issues or failures.
 When facing a problem, teams tend to create a new service instead of fixing the existing one even though the latter may be a better option.
 Even though the services are loosely coupled, lack of a holistic picture of the whole system could be problematic.
+
+### Should We Stop Building Monolithic Services?
+With recent technology innovations, it is a lot easier to adopt the microservice architecture. Does it mean that we should all stop building monolithic services?
+
+No. Even though it is much better supported by new technologies, microservice architecture still involves a high level of complexity and complication. For small teams to start, a monolithic app is still often a better option. However, do spend the time to architect the monolithic app in a way that is easier to migrate to a microservice architecture later when the system and the team grow.
